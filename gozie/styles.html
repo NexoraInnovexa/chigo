@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>What I Do — Chigozie Ogbonnaya</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0b0b10;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    .section {
+        padding: 120px 40px;
+    }
+
+    /* Go Back button styles */
+    .go-back-btn {
+        display: inline-block;
+        margin-bottom: 40px;
+        padding: 10px 22px;
+        background: #ff4bd1;
+        color: #08121a;
+        font-weight: 700;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background-color 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        user-select: none;
+        text-align: center;
+    }
+
+    .go-back-btn:hover {
+        background: #e036b4;
+    }
+
+    h1 {
+        font-size: 4rem;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeUp 1.2s ease forwards;
+    }
+
+    .intro {
+        font-size: 1rem;
+        color: #ff4bd1;
+        letter-spacing: 2px;
+        margin-bottom: 5px;
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeUp 1.2s ease forwards;
+        animation-delay: 0.3s;
+    }
+
+    .cards {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.05);
+        padding: 30px;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.08);
+        box-shadow: 0 0 20px rgba(255,255,255,0.05);
+        backdrop-filter: blur(10px);
+        transform: translateY(40px);
+        opacity: 0;
+        transition: 0.4s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        border-color: #ff4bd1;
+        box-shadow: 0 0 25px rgba(255,75,209,0.3);
+    }
+
+    .card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .card p {
+        line-height: 1.7;
+        opacity: 0.85;
+    }
+
+    @keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ======= MOBILE RESPONSIVE ======= */
+    @media (max-width: 900px) {
+        .section {
+            padding: 80px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 3px;
+        }
+
+        .cards {
+            gap: 30px;
+        }
+
+        .card {
+            padding: 24px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .section {
+            padding: 60px 16px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            letter-spacing: 2px;
+        }
+
+        .intro {
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        .cards {
+            grid-template-columns: 1fr; /* single column */
+            gap: 24px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="section">
+    <!-- Go Back button -->
+    <button class="go-back-btn" onclick="history.back()">Go Back</button>
+
+    <div class="intro">WHAT I DO</div>
+    <h1 class="title">My Expertise</h1>
+
+    <div class="cards">
+        <div class="card fade">
+            <h3>⚡ Automation Engineering</h3>
+            <p>I build powerful automation systems using N8N, APIs, webhooks, and AI-driven workflows that save clients hours of manual work.</p>
+        </div>
+
+        <div class="card fade">
+            <h3>🎨 UI/UX Design</h3>
+            <p>I create beautiful and functional user interfaces for web and mobile apps. Every design is crafted for clarity and high user engagement.</p>
+        </div>
+
+        <div class="card fade">
+            <h3>🤖 AI Assistants & Voice Systems</h3>
+            <p>I develop custom AI chat and voice agents that automate communication, improve customer service, and boost conversions.</p>
+        </div>
+
+        <div class="card fade">
+            <h3>📊 Workflow Optimization</h3>
+            <p>I redesign business processes and digital systems to increase efficiency, reduce friction, and enable effortless scaling.</p>
+        </div>
+
+        <div class="card fade">
+            <h3>🛠 API Integrations</h3>
+            <p>I connect tools, platforms, and databases into seamless systems that communicate and automate tasks instantly.</p>
+        </div>
+
+        <div class="card fade">
+            <h3>📱 Prototyping & Product Design</h3>
+            <p>I transform ideas into functional prototypes using Figma, ensuring clarity before development begins.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Smooth stagger animation
+    const cards = document.querySelectorAll(".card");
+    cards.forEach((card, i) => {
+        setTimeout(() => {
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }, 300 + i * 200);
+    });
+</script>
+
+</body>
+</html>

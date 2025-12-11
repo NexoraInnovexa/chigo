@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact Me — Chigozie Ogbónnaya</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0b0b10;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 650px;
+        margin: 140px auto 60px;
+        padding: 40px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.08);
+        box-shadow: 0 0 25px rgba(255,75,209,0.15);
+        backdrop-filter: blur(10px);
+        animation: fadeIn 1.2s ease forwards;
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    /* Back button at the top */
+    .back-btn {
+        max-width: 650px;
+        margin: 30px auto 0;
+        padding: 0 20px;
+        text-align: left;
+    }
+
+    .back-btn a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        padding: 10px 22px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.25);
+        transition: 0.3s ease;
+        display: inline-block;
+        user-select: none;
+    }
+
+    .back-btn a:hover {
+        background: rgba(255,255,255,0.12);
+        border-color: #ff4bd1;
+        box-shadow: 0 0 20px rgba(255,75,209,0.3);
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-align: center;
+    }
+
+    .intro {
+        text-align: center;
+        color: #ff4bd1;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+
+    input, textarea {
+        width: 100%;
+        margin-top: 8px;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.15);
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        transition: 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #ff4bd1;
+        box-shadow: 0 0 15px rgba(255,75,209,0.25);
+    }
+
+    textarea {
+        resize: none;
+        height: 150px;
+    }
+
+    button {
+        margin-top: 30px;
+        width: 100%;
+        padding: 16px;
+        background: #ff4bd1;
+        color: #fff;
+        font-size: 1rem;
+        border: none;
+        border-radius: 14px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background: #ff2ebc;
+        transform: translateY(-3px);
+        box-shadow: 0 0 25px rgba(255,75,209,0.4);
+    }
+
+    .success-message {
+        display: none;
+        text-align: center;
+        color: #4cff9a;
+        margin-top: 20px;
+        font-size: 1rem;
+    }
+
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media(max-width: 600px) {
+        .container {
+            margin: 60px 20px 40px;
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+        }
+
+        .back-btn {
+            max-width: 100%;
+            margin: 20px 20px 0;
+            padding: 0;
+            text-align: left;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Back Button at the top -->
+<div class="back-btn">
+    <a href="javascript:history.back()">← Go Back</a>
+</div>
+
+<div class="container">
+
+    <div class="intro">CONTACT ME</div>
+    <h1>Get In Touch</h1>
+
+    <!-- CONTACT FORM -->
+    <form id="contactForm" action="https://formspree.io/f/mjknapwd" method="POST">
+
+        <label for="name">FULL NAME</label>
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+        <label for="email">EMAIL ADDRESS</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+        <label for="message">YOUR MESSAGE</label>
+        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <!-- SUCCESS MESSAGE -->
+    <div id="success" class="success-message">
+        ✅ Your message has been sent! I will reply soon via your email to follow up.
+    </div>
+
+</div>
+
+<script>
+    // Submit animation + success message
+    const form = document.getElementById("contactForm");
+    const success = document.getElementById("success");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                success.style.display = "block";
+                form.reset();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

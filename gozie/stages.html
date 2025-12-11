@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Work Stages — Chigozie Ogbónnaya</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0b0b10;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+    }
+
+    .section {
+        padding: 120px 40px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-bottom: 30px;
+        padding: 10px 20px;
+        background: #ff4bd1;
+        color: #08121a;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+        user-select: none;
+        text-decoration: none;
+    }
+    .back-btn:hover {
+        background: #ff70d1;
+    }
+
+    .intro {
+        color: #ff4bd1;
+        letter-spacing: 2px;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-weight: 700;
+        margin-bottom: 50px;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards;
+        animation-delay: 0.2s;
+    }
+
+    .timeline {
+        position: relative;
+        margin-top: 40px;
+        padding-left: 30px;
+        border-left: 2px solid rgba(255,255,255,0.15);
+    }
+
+    .stage {
+        margin-bottom: 60px;
+        padding-left: 30px;
+        position: relative;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.5s ease;
+    }
+
+    .stage::before {
+        content: "";
+        position: absolute;
+        left: -41px;
+        top: 5px;
+        width: 18px;
+        height: 18px;
+        background: #ff4bd1;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba(255,75,209,0.4);
+    }
+
+    .stage h3 {
+        margin: 0;
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #ff4bd1;
+    }
+
+    .stage p {
+        margin-top: 10px;
+        line-height: 1.8;
+        opacity: 0.85;
+    }
+
+    @keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive Styles */
+
+    @media (max-width: 768px) {
+        .section {
+            padding: 80px 20px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+        .stage {
+            margin-bottom: 45px;
+            padding-left: 25px;
+        }
+        .stage::before {
+            left: -33px;
+            width: 14px;
+            height: 14px;
+            top: 8px;
+        }
+        .stage h3 {
+            font-size: 1.3rem;
+            letter-spacing: 1.5px;
+        }
+        .stage p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .back-btn {
+            font-size: 0.9rem;
+            padding: 9px 18px;
+            margin-bottom: 25px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .section {
+            padding: 60px 16px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 30px;
+        }
+        .timeline {
+            padding-left: 20px;
+            border-left-width: 1.5px;
+        }
+        .stage {
+            margin-bottom: 35px;
+            padding-left: 20px;
+        }
+        .stage::before {
+            left: -28px;
+            width: 12px;
+            height: 12px;
+            top: 8px;
+            box-shadow: 0 0 15px rgba(255,75,209,0.3);
+        }
+        .stage h3 {
+            font-size: 1.1rem;
+            letter-spacing: 1.2px;
+        }
+        .stage p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .back-btn {
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            margin-bottom: 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="section">
+    <!-- Back Button -->
+    <button class="back-btn" onclick="window.history.back()">← Go Back</button>
+
+    <div class="intro">WORK PROCESS</div>
+    <h1>My Work Stages</h1>
+
+    <div class="timeline">
+
+        <div class="stage">
+            <h3>01 — Discovery & Consultation</h3>
+            <p>I begin by understanding your goals, problems, and workflow.  
+               This helps me design solutions tailored specifically to your project.</p>
+        </div>
+
+        <div class="stage">
+            <h3>02 — Research & Planning</h3>
+            <p>I analyze your processes, map out the automation flow or UI/UX layout,  
+               and create a clear roadmap for execution.</p>
+        </div>
+
+        <div class="stage">
+            <h3>03 — System Design / UI/UX Structuring</h3>
+            <p>I design beautiful, functional UI/UX screens or technical automation architecture  
+               depending on whether the project requires design or workflow automation.</p>
+        </div>
+
+        <div class="stage">
+            <h3>04 — Build & Development</h3>
+            <p>I begin constructing your automation workflows, API integrations,  
+               chatbot flows, or UI designs, ensuring quality at every step.</p>
+        </div>
+
+        <div class="stage">
+            <h3>05 — Testing & Refining</h3>
+            <p>I test the entire system or design for smooth performance,  
+               removing friction points and optimizing for better outcomes.</p>
+        </div>
+
+        <div class="stage">
+            <h3>06 — Delivery & Deployment</h3>
+            <p>Your automation, UI/UX design, or AI assistant is delivered, tested,  
+               installed, and ready for real-world use.</p>
+        </div>
+
+        <div class="stage">
+            <h3>07 — Support & Optimization</h3>
+            <p>After deployment, I remain available for updates, improvements,  
+               performance tuning, and long-term support.</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Stagger animation for each stage
+    const stages = document.querySelectorAll(".stage");
+    stages.forEach((stage, i) => {
+        setTimeout(() => {
+            stage.style.opacity = "1";
+            stage.style.transform = "translateY(0)";
+        }, 300 + i * 250);
+    });
+</script>
+
+</body>
+</html>

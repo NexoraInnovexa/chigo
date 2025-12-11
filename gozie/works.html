@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Works — Automation & UI/UX Portfolio</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0b0b10;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    .section {
+        padding: 120px 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-size: 3.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        animation: fadeUp 1s ease forwards;
+        opacity: 0;
+    }
+
+    .intro {
+        color: #ff4bd1;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        animation: fadeUp 1s ease forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+    }
+
+    .works-grid {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+    }
+
+    .work-card {
+        background: rgba(255,255,255,0.05);
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .work-card:hover {
+        transform: translateY(-10px);
+        border-color: #ff4bd1;
+        box-shadow: 0 0 25px rgba(255,75,209,0.25);
+    }
+
+    .work-title {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        color: #ff4bd1;
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+    }
+
+    .work-img {
+        width: 100%;
+        border-radius: 14px;
+        margin-bottom: 12px;
+        background: rgba(255,255,255,0.1);
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .work-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
+    }
+
+    .work-video {
+        width: 100%;
+        border-radius: 14px;
+        margin-bottom: 12px;
+        background: rgba(255,255,255,0.1);
+        flex-shrink: 0;
+    }
+
+    .placeholder {
+        height: 220px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #bbb;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    /* Back button styling */
+    .back-btn {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 18px;
+        background: #ff4bd1;
+        color: #08121a;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+        text-decoration: none;
+        user-select: none;
+    }
+
+    .back-btn:hover {
+        background: #ff70d1;
+    }
+
+    @keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 1024px) {
+        .section {
+            padding: 80px 30px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 2.5px;
+        }
+
+        .work-title {
+            font-size: 1.2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .section {
+            padding: 60px 20px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            letter-spacing: 2px;
+        }
+
+        .intro {
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .section {
+            padding: 40px 16px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            letter-spacing: 1.5px;
+        }
+
+        .intro {
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+        }
+
+        .works-grid {
+            grid-template-columns: 1fr; /* single column on phones */
+            gap: 24px;
+        }
+
+        .work-card {
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .work-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .work-img,
+        .work-video {
+            margin-bottom: 10px;
+            border-radius: 12px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="section">
+    <!-- Back Button -->
+    <button class="back-btn" onclick="window.history.back()">← Go Back</button>
+
+    <div class="intro">MY WORKS</div>
+    <h1>Automation & UI/UX Portfolio</h1>
+
+    <div class="works-grid">
+
+        <!-- AUTOMATION FLOW SAMPLE -->
+        <div class="work-card">
+            <h3 class="work-title">Automation Flow</h3>
+
+            <div class="work-img">
+               <img src="automation flow.jpeg" alt="Automation Flow" />
+            </div>
+
+            <video class="work-video" autoplay muted loop playsinline>
+                <source src="automation1.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+
+            <p>Workflow automation that connects APIs, webhooks, and triggers to automate business processes.</p>
+        </div>
+
+        <!-- AUTOMATED WORK SAMPLE -->
+        <div class="work-card">
+            <h3 class="work-title">Automated Work</h3>
+
+            <div class="work-img">
+                 <img src="automation workflow.jpeg" alt="Automation Workflow" />
+            </div>
+
+            <video class="work-video" autoplay muted loop playsinline>
+                <source src="automate.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+
+            <p>End-to-end automation created to eliminate repetitive tasks and improve business performance.</p>
+        </div>
+
+        <!-- ADDITIONAL VIDEO SLOT -->
+        <div class="work-card">
+            <h3 class="work-title">Video Demo</h3>
+
+            <video class="work-video" autoplay muted loop playsinline>
+                <source src="autom2.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+
+            <p>Include recorded demos of your automations, prototypes, or interactive workflows.</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Fade-in animation for cards
+    const cards = document.querySelectorAll(".work-card");
+    cards.forEach((card, i) => {
+        setTimeout(() => {
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }, 300 + i * 200);
+    });
+</script>
+
+</body>
+</html>
